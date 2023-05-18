@@ -16,6 +16,11 @@ drop table TERRITOIRE cascade constraints;
 
 drop table THEME cascade constraints;
 
+drop table ACTIVITE cascade constraints;
+
+drop table PROGRAMME cascade constraints;
+
+
 /*==============================================================*/
 /* Table : EVENEMENT                                            */
 /*==============================================================*/
@@ -27,7 +32,8 @@ create table EVENEMENT
    dateFinEv            DATE                 not null,
    nbPlaces             INTEGER              not null
       constraint CKC_NBPLACES_EVENEMEN check (nbPlaces >= 20),
-   tarif                NUMBER(10,2)         not null,
+   tarif                NUMBER(10,2)         not null
+      constraint CKC_TARIF_EVENEMENT check (tarif >= 0),
    constraint PK_EVENEMENT primary key (cdSite, numEv)
 );
 
@@ -45,6 +51,7 @@ create table PARTICIPANT
    telPers              VARCHAR2(255)        not null,
    tpPers               CHAR(1)              not null
       constraint CKC_TPPERS_PARTICIP check (tpPers in ('P','C','E')),
+   dateNais             DATE, -- Ajout de la colonne dateNais dans la table PARTICIPANT
    constraint PK_PARTICIPANT primary key (cdPers)
 );
 
@@ -106,19 +113,82 @@ alter table EVENEMENT
    add constraint FK_EVENEMEN_ASSOCIATI_SITE foreign key (cdSite)
       references SITE (cdSite);
 
+ALTER TABLE EVENEMENT
+  ADD (dureeEv AS (dateFinEv - dateDebEv));  -- Colonne virtuelle dureeEv (donnant la durée de l’événement en nombre de jours) dans la table EVENEMENT.
+
+
 alter table RESERVATION
    add constraint FK_RESERVAT_ASSOCIATI_PARTICIP foreign key (cdPers)
-      references PARTICIPANT (cdPers);
+      references PARTICIPANT (cdPers)
+      ON DELETE CASCADE;
 
 alter table RESERVATION
    add constraint FK_RESERVAT_ASSOCIATI_EVENEMEN foreign key (cdSite, numEv)
-      references EVENEMENT (cdSite, numEv);
+      references EVENEMENT (cdSite, numEv)
+      ON DELETE CASCADE;
 
 alter table SITE
    add constraint FK_SITE_ASSOCIATI_THEME foreign key (cdTheme)
-      references THEME (cdTheme);
+      references THEME (cdTheme)
+      ON DELETE SET NULL;
 
 alter table SITE
    add constraint FK_SITE_ASSOCIATI_TERRITOI foreign key (cdTerr)
-      references TERRITOIRE (cdTerr);
+      references TERRITOIRE (cdTerr)
+      ON DELETE SET NULL;
+
+/*==============================================================*/
+/* Table : ACTIVITE                                             */
+/*==============================================================*/
+create table ACTIVITE 
+(
+   cdAct                CHAR(1)              not null,
+   nomAct               VARCHAR2(255)        not null,
+   constraint PK_ACTIVITE primary key (cdAct)
+);
+
+/*==============================================================*/
+/* Table : PROGRAMME                                            */
+/*==============================================================*/
+create table PROGRAMME 
+(
+   cdAct                CHAR(1)              not null,
+   cdSite               INTEGER              not null,
+   tpPublic             VARCHAR2(255)        not null
+      constraint CKC_TPPUBLIC_PROGRAMM check (tpPublic in ('TOUS', '+18', '+10', '+5')),
+   constraint PK_PROGRAMME primary key (cdAct, cdSite)
+);
+
+alter table PROGRAMME
+   add constraint FK_PROGRAMME_ASSOCIATI_ACTIVITE foreign key (cdAct)
+      references ACTIVITE (cdAct)
+      ON DELETE CASCADE;
+      
+alter table PROGRAMME
+   add constraint FK_PROGRAMME_ASSOCIATI_SITE foreign key (cdSite)
+      references SITE (cdSite)
+      ON DELETE CASCADE;
+
+/* Récupération des données de la table TESTSAELD.ACTIVITE dans la table ACTIVITE : */
+INSERT INTO ACTIVITE 
+SELECT CDACT, LIBACT 
+FROM TESTSAELD.ACTIVITE;
+
+/* Indexes sur les clés étrangères : */
+CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
+CREATE INDEX idx_reservation_cdpers ON RESERVATION(cdPers);
+CREATE INDEX idx_reservation_cdsite_numEv ON RESERVATION(cdSite, numEv);
+CREATE INDEX idx_site_cdTheme ON SITE(cdTheme);
+CREATE INDEX idx_site_cdTerr ON SITE(cdTerr);
+CREATE INDEX idx_programme_cdAct ON PROGRAMME(cdAct);
+CREATE INDEX idx_programme_cdSite ON PROGRAMME(cdSite);
+
+/* Index sur le nom des sites : */
+CREATE INDEX idx_site_nomSite ON SITE(nomSite);
+
+/* Index sur les noms-prénoms des participants : */
+CREATE INDEX idx_participant_nomPers_prenomPers ON PARTICIPANT(nomPers, prenomPers);
+
+/* Index sur les noms des activités : */
+CREATE INDEX idx_activite_nomAct ON ACTIVITE(nomAct);
 
