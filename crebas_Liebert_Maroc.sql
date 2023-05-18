@@ -20,6 +20,7 @@ drop table ACTIVITE cascade constraints;
 
 drop table PROGRAMME cascade constraints;
 
+drop sequence seq_participant;
 
 /*==============================================================*/
 /* Table : EVENEMENT                                            */
@@ -45,10 +46,10 @@ create table PARTICIPANT
    cdPers               INTEGER              not null,
    nomPers              VARCHAR2(255)        not null,
    prenomPers           VARCHAR2(255)        not null,
-   adrPers              VARCHAR2(255)        not null,
-   cpPers               CHAR(5)              not null,
-   villePers            VARCHAR2(255)        not null,
-   telPers              VARCHAR2(255)        not null,
+   adrPers              VARCHAR2(255)        null,
+   cpPers               CHAR(5)              null,
+   villePers            VARCHAR2(255)        null,
+   telPers              VARCHAR2(255)        null,
    tpPers               CHAR(1)              not null
       constraint CKC_TPPERS_PARTICIP check (tpPers in ('P','C','E')),
    dateNais             DATE, -- Ajout de la colonne dateNais dans la table PARTICIPANT
@@ -173,6 +174,40 @@ alter table PROGRAMME
 INSERT INTO ACTIVITE 
 SELECT CDACT, LIBACT 
 FROM TESTSAELD.ACTIVITE;
+
+/* Insertions de données dans la table THEME : */
+INSERT INTO THEME (cdTheme, libThme) VALUES (1, 'Animaux');
+INSERT INTO THEME (cdTheme, libThme) VALUES (2, 'Sport');
+INSERT INTO THEME (cdTheme, libThme) VALUES (3, 'Bateaux');
+INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pédagogique');
+INSERT INTO THEME (cdTheme, libThme) VALUES (5, 'Parcs et jardins');
+INSERT INTO THEME (cdTheme, libThme) VALUES (6, 'Jeux pour enfants');
+INSERT INTO THEME (cdTheme, libThme) VALUES (7, 'Patrimoine');
+INSERT INTO THEME (cdTheme, libThme) VALUES (8, 'Parcours Sportifs');
+INSERT INTO THEME (cdTheme, libThme) VALUES (9, 'Golf');
+INSERT INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques');
+INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions');
+
+/* Insertions de données dans la table TERRITOIRE : */
+SET DEFINE OFF; -- Pour empêcher la deamnde d'entrer une valeur de substitution pour Marais
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées & Marais');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale');
+
+/* Insertions de données dans la table PARTICIPANT : */
+CREATE SEQUENCE seq_participant
+ START WITH     1
+ INCREMENT BY   1;
+ 
+/*Insertion des données à partir de la table EMPRUNTEUR : */
+INSERT INTO PARTICIPANT
+SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, 'P', e.dateNais 
+FROM TESTS1.EMPRUNTEUR e;
+
+/* Insertion des données à partir de la table CLIENT : */
+INSERT INTO PARTICIPANT
+SELECT seq_participant.NEXTVAL, c.nom, c.prnm, c.adr, c.CP, c.localite, NULL, 'P', c.datNs
+FROM TESTS1.CLIENT c;
 
 /* Indexes sur les clés étrangères : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
