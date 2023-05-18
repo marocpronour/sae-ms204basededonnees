@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{5DCC585C-A6A8-4D1F-8952-7F913450982E}" Label="" LastModificationDate="1684360607" Name="Tourisme62.mcd" Objects="148" Symbols="11" Target="ORACLE Version 11g" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.3.0.3445"?>
+<?PowerDesigner AppLocale="UTF16" ID="{5DCC585C-A6A8-4D1F-8952-7F913450982E}" Label="" LastModificationDate="1684426706" Name="Tourisme62.mcd" Objects="150" Symbols="17" Target="ORACLE Version 11g" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.3.0.3445"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -12,11 +12,12 @@
 <a:Code>TOURISME62_MCD</a:Code>
 <a:CreationDate>1684360240</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360607</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <a:History>ORG {AFF32899-AB52-4959-A8E2-FFCB162591A1}
-DAT 1684360242
-ATT FOPT</a:History>
+DAT 1684426699
+ATT FOPT
+ATT OBJEXA</a:History>
 <a:PackageOptionsText>[FolderOptions]
 
 [FolderOptions\Physical Objects]
@@ -2649,14 +2650,18 @@ PhysOpts=
 
 [ModelOptions\Default Opts\FRMESOB&lt;&lt;ClusterIndex&gt;&gt;]
 PhysOpts=</a:ModelOptionsText>
+<a:ExtendedAttributesText>{BAE632F3-AC04-4059-9893-259ABA89351C},ORA11GR1,147={EFD6ACEF-B17B-4809-8139-2A448365E86C},AutoFixMaterializedViewDone,4=true
+{0DF03778-2F9C-42B9-9746-AFD816115F7F},AutoFixTempAttributeDone,4=true
+
+</a:ExtendedAttributesText>
 <c:GenerationOrigins>
 <o:Shortcut Id="o3">
 <a:ObjectID>80696A85-4E35-4635-922C-4A432F14B951</a:ObjectID>
 <a:Name>Tourisme62.mcd</a:Name>
 <a:Code>Tourisme62_mcd</a:Code>
-<a:CreationDate>1684360242</a:CreationDate>
+<a:CreationDate>1684426699</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <a:TargetStereotype/>
 <a:TargetID>AFF32899-AB52-4959-A8E2-FFCB162591A1</a:TargetID>
@@ -3326,6 +3331,7 @@ Shadow=0
 <a:PaperSource>15</a:PaperSource>
 <c:Symbols>
 <o:ReferenceSymbol Id="o6">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Rect>((-19285,2699), (-9299,17324))</a:Rect>
 <a:ListOfPoints>((-9299,2699),(-18375,17324))</a:ListOfPoints>
 <a:ArrowStyle>1</a:ArrowStyle>
@@ -3345,6 +3351,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o10">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Rect>((-9149,2849), (-1456,17099))</a:Rect>
 <a:ListOfPoints>((-9149,2849),(-1876,17099))</a:ListOfPoints>
 <a:ArrowStyle>1</a:ArrowStyle>
@@ -3364,6 +3371,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o13">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Rect>((-8999,1274), (19274,2999))</a:Rect>
 <a:ListOfPoints>((19274,2024),(-8999,2999))</a:ListOfPoints>
 <a:ArrowStyle>1</a:ArrowStyle>
@@ -3383,7 +3391,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o16">
-<a:ModificationDate>1684360245</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Rect>((-13425,-13275), (12374,-11661))</a:Rect>
 <a:ListOfPoints>((12374,-12526),(-13425,-13275))</a:ListOfPoints>
 <a:ArrowStyle>1</a:ArrowStyle>
@@ -3403,7 +3411,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o20">
-<a:ModificationDate>1684360245</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Rect>((12524,-12376), (19424,2174))</a:Rect>
 <a:ListOfPoints>((12524,-12376),(19424,2174))</a:ListOfPoints>
 <a:ArrowStyle>1</a:ArrowStyle>
@@ -3423,6 +3431,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:TableSymbol Id="o8">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-26537,15325), (-10213,19324))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3446,6 +3455,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o11">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-9845,15100), (6093,19099))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3469,6 +3479,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o7">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-17615,-3444), (-983,8843))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3492,6 +3503,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o14">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((10765,-1684), (27783,5733))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3515,6 +3527,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o18">
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-22012,-17958), (-4838,-8593))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3538,7 +3551,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o17">
-<a:ModificationDate>1684360245</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((3324,-16234), (21424,-8818))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -4008,8 +4021,28 @@ DAT 1684360242</a:History>
 <a:History>ORG {BF282EB6-3779-4356-82D1-20781DE82AC9}
 DAT 1684360242</a:History>
 <a:TotalSavingCurrency/>
+<c:ExtendedCollections>
+<o:ExtendedCollection Id="o56">
+<a:ObjectID>C479DE7B-2A65-47A3-BA28-15D7C0DF2E54</a:ObjectID>
+<a:Name>Related Clusters</a:Name>
+<a:ExtendedBaseCollection.CollectionName>Related Clusters</a:ExtendedBaseCollection.CollectionName>
+<a:CreationDate>1684426706</a:CreationDate>
+<a:Creator>flori</a:Creator>
+<a:ModificationDate>1684426706</a:ModificationDate>
+<a:Modifier>flori</a:Modifier>
+</o:ExtendedCollection>
+<o:ExtendedCollection Id="o57">
+<a:ObjectID>CC0F1962-F697-46C2-98C6-6381A3CE6493</a:ObjectID>
+<a:Name>Related Columns</a:Name>
+<a:ExtendedBaseCollection.CollectionName>Related Columns</a:ExtendedBaseCollection.CollectionName>
+<a:CreationDate>1684426706</a:CreationDate>
+<a:Creator>flori</a:Creator>
+<a:ModificationDate>1684426706</a:ModificationDate>
+<a:Modifier>flori</a:Modifier>
+</o:ExtendedCollection>
+</c:ExtendedCollections>
 <c:Columns>
-<o:Column Id="o56">
+<o:Column Id="o58">
 <a:ObjectID>05ED9BA9-67ED-4637-B8F3-DBBC3C713B11</a:ObjectID>
 <a:Name>cdSite</a:Name>
 <a:Code>cdSite</a:Code>
@@ -4022,7 +4055,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o57">
+<o:Column Id="o59">
 <a:ObjectID>3854EC74-6DF0-4C83-B9C7-9360FDDD30F7</a:ObjectID>
 <a:Name>numEv</a:Name>
 <a:Code>numEv</a:Code>
@@ -4035,7 +4068,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o58">
+<o:Column Id="o60">
 <a:ObjectID>34FBBFC4-A5BB-4AE0-A3EB-EDC8373161FE</a:ObjectID>
 <a:Name>dateDebEv</a:Name>
 <a:Code>dateDebEv</a:Code>
@@ -4048,7 +4081,7 @@ DAT 1684360242</a:History>
 <a:DataType>DATE</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o59">
+<o:Column Id="o61">
 <a:ObjectID>1A5E2E0A-9ECF-4FC8-892E-601A83478238</a:ObjectID>
 <a:Name>dateFinEv</a:Name>
 <a:Code>dateFinEv</a:Code>
@@ -4061,22 +4094,21 @@ DAT 1684360242</a:History>
 <a:DataType>DATE</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o60">
+<o:Column Id="o62">
 <a:ObjectID>AE5EDDBF-7604-4EE6-BFC3-57942071337A</a:ObjectID>
 <a:Name>nbPlaces</a:Name>
 <a:Code>nbPlaces</a:Code>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <a:History>ORG {D74E963D-8906-4319-98D6-F20E9D1B1EE2}
 DAT 1684360242</a:History>
 <a:LowValue>20</a:LowValue>
-<a:ListOfValues>&lt;Val0&gt;	</a:ListOfValues>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o61">
+<o:Column Id="o63">
 <a:ObjectID>70823C2D-16A6-4B84-BC16-2F76C7966B9A</a:ObjectID>
 <a:Name>tarif</a:Name>
 <a:Code>tarif</a:Code>
@@ -4093,7 +4125,7 @@ DAT 1684360242</a:History>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o62">
+<o:Key Id="o64">
 <a:ObjectID>7ADC6C44-D4F3-4C57-971F-7F33FBC3304F</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>Identifiant_1</a:Code>
@@ -4104,13 +4136,13 @@ DAT 1684360242</a:History>
 <a:History>ORG {6CB1F1EA-5C20-4534-8639-B92EA989DE30}
 DAT 1684360242</a:History>
 <c:Key.Columns>
-<o:Column Ref="o56"/>
-<o:Column Ref="o57"/>
+<o:Column Ref="o58"/>
+<o:Column Ref="o59"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o63">
+<o:Index Id="o65">
 <a:ObjectID>7D7891E5-6C4F-4741-A787-DB0446498A40</a:ObjectID>
 <a:Name>EVENEMENT_PK</a:Name>
 <a:Code>EVENEMENT_PK</a:Code>
@@ -4120,32 +4152,32 @@ DAT 1684360242</a:History>
 <a:Modifier>flori</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o62"/>
+<o:Key Ref="o64"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o64">
+<o:IndexColumn Id="o66">
 <a:ObjectID>1A6F15EA-3A92-45A7-BDCC-02F9D99A2DE4</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Column>
 </o:IndexColumn>
-<o:IndexColumn Id="o65">
+<o:IndexColumn Id="o67">
 <a:ObjectID>32789356-09DA-461A-A228-6F77A53BE8E2</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o57"/>
+<o:Column Ref="o59"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
-<o:Index Id="o66">
+<o:Index Id="o68">
 <a:ObjectID>C5CDE8E2-AEBD-43F0-A3F3-708294E1FDC8</a:ObjectID>
 <a:Name>ASSOCIATION_3_FK</a:Name>
 <a:Code>ASSOCIATION_3_FK</a:Code>
@@ -4157,21 +4189,21 @@ DAT 1684360242</a:History>
 <o:Reference Ref="o15"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o67">
+<o:IndexColumn Id="o69">
 <a:ObjectID>60A6A643-56A5-4570-A10A-30AA66AF1754</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o62"/>
+<o:Key Ref="o64"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o26">
@@ -4186,7 +4218,7 @@ DAT 1684360242</a:History>
 DAT 1684360242</a:History>
 <a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o68">
+<o:Column Id="o70">
 <a:ObjectID>E4FEB0B5-FEE7-42C0-8EEF-69249C162AB5</a:ObjectID>
 <a:Name>cdPers</a:Name>
 <a:Code>cdPers</a:Code>
@@ -4199,7 +4231,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o69">
+<o:Column Id="o71">
 <a:ObjectID>553FB524-6B02-4A79-ADB8-49EF79581E2F</a:ObjectID>
 <a:Name>nomPers</a:Name>
 <a:Code>nomPers</a:Code>
@@ -4213,7 +4245,7 @@ DAT 1684360242</a:History>
 <a:Length>255</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o70">
+<o:Column Id="o72">
 <a:ObjectID>3F2EB825-F815-4AD8-8696-211FEBF118DF</a:ObjectID>
 <a:Name>prenomPers</a:Name>
 <a:Code>prenomPers</a:Code>
@@ -4227,7 +4259,7 @@ DAT 1684360242</a:History>
 <a:Length>255</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o71">
+<o:Column Id="o73">
 <a:ObjectID>DCDB547C-2743-4FE5-9227-54E6E1034C4E</a:ObjectID>
 <a:Name>adrPers</a:Name>
 <a:Code>adrPers</a:Code>
@@ -4241,7 +4273,7 @@ DAT 1684360242</a:History>
 <a:Length>255</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o72">
+<o:Column Id="o74">
 <a:ObjectID>BE7F3D8C-AB11-4364-8D6E-AC515D1F9AB2</a:ObjectID>
 <a:Name>cpPers</a:Name>
 <a:Code>cpPers</a:Code>
@@ -4255,7 +4287,7 @@ DAT 1684360242</a:History>
 <a:Length>5</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o73">
+<o:Column Id="o75">
 <a:ObjectID>06F9ED51-61F4-447C-BF5A-8E0623212537</a:ObjectID>
 <a:Name>villePers</a:Name>
 <a:Code>villePers</a:Code>
@@ -4269,7 +4301,7 @@ DAT 1684360242</a:History>
 <a:Length>255</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o74">
+<o:Column Id="o76">
 <a:ObjectID>E9595002-0CC0-473C-BA6C-E8F9E4F764A3</a:ObjectID>
 <a:Name>telPers</a:Name>
 <a:Code>telPers</a:Code>
@@ -4283,7 +4315,7 @@ DAT 1684360242</a:History>
 <a:Length>255</a:Length>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o75">
+<o:Column Id="o77">
 <a:ObjectID>2B12BD0C-5B3F-4FAD-AD97-65B2EF266243</a:ObjectID>
 <a:Name>tpPers</a:Name>
 <a:Code>tpPers</a:Code>
@@ -4302,7 +4334,7 @@ E	Etudiant</a:ListOfValues>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o76">
+<o:Key Id="o78">
 <a:ObjectID>6DC822D6-FEED-48CD-A144-C64E3D43485A</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>Identifiant_1</a:Code>
@@ -4313,12 +4345,12 @@ E	Etudiant</a:ListOfValues>
 <a:History>ORG {FE84B640-316A-4490-8B5D-BB86A1141C12}
 DAT 1684360242</a:History>
 <c:Key.Columns>
-<o:Column Ref="o68"/>
+<o:Column Ref="o70"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o77">
+<o:Index Id="o79">
 <a:ObjectID>D2CB5564-DD72-4664-87CE-9171AE9F91D6</a:ObjectID>
 <a:Name>PARTICIPANT_PK</a:Name>
 <a:Code>PARTICIPANT_PK</a:Code>
@@ -4328,24 +4360,24 @@ DAT 1684360242</a:History>
 <a:Modifier>flori</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o76"/>
+<o:Key Ref="o78"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o78">
+<o:IndexColumn Id="o80">
 <a:ObjectID>32C11E8F-602D-4692-A5A9-5EDC1CF5CCEC</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o68"/>
+<o:Column Ref="o70"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o76"/>
+<o:Key Ref="o78"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o27">
@@ -4360,7 +4392,7 @@ DAT 1684360242</a:History>
 DAT 1684360242</a:History>
 <a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o79">
+<o:Column Id="o81">
 <a:ObjectID>37B06BB5-1C6D-4434-8D26-720F79618A13</a:ObjectID>
 <a:Name>cdPers</a:Name>
 <a:Code>cdPers</a:Code>
@@ -4373,7 +4405,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o80">
+<o:Column Id="o82">
 <a:ObjectID>AB8AAD26-CC6B-4174-8919-0C4822ADE7B9</a:ObjectID>
 <a:Name>cdSite</a:Name>
 <a:Code>cdSite</a:Code>
@@ -4386,7 +4418,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o81">
+<o:Column Id="o83">
 <a:ObjectID>0E892B4F-0DA0-4934-8367-3F608AB00E71</a:ObjectID>
 <a:Name>numEv</a:Name>
 <a:Code>numEv</a:Code>
@@ -4399,7 +4431,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o82">
+<o:Column Id="o84">
 <a:ObjectID>708EFD57-8519-46DB-A8FF-F16C3CCB1DF8</a:ObjectID>
 <a:Name>dateResa</a:Name>
 <a:Code>dateResa</a:Code>
@@ -4412,7 +4444,7 @@ DAT 1684360242</a:History>
 <a:DataType>DATE</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o83">
+<o:Column Id="o85">
 <a:ObjectID>CB5386C5-AF9B-4C7B-951C-E2ECCE6DB900</a:ObjectID>
 <a:Name>nbPIResa</a:Name>
 <a:Code>nbPIResa</a:Code>
@@ -4425,7 +4457,7 @@ DAT 1684360242</a:History>
 <a:DataType>INTEGER</a:DataType>
 <a:Column.Mandatory>1</a:Column.Mandatory>
 </o:Column>
-<o:Column Id="o84">
+<o:Column Id="o86">
 <a:ObjectID>5CEF8F20-D591-4E20-BA8E-B603D2D9B0E6</a:ObjectID>
 <a:Name>modeReglt</a:Name>
 <a:Code>modeReglt</a:Code>
@@ -4443,7 +4475,7 @@ DAT 1684360242</a:History>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o85">
+<o:Key Id="o87">
 <a:ObjectID>A14ED512-9DD0-4FE6-A10A-67FE287C2B02</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>Identifiant_1</a:Code>
@@ -4454,15 +4486,15 @@ DAT 1684360242</a:History>
 <a:History>ORG {CAD3FA77-A456-4A6F-9B18-C696B9CC872B}
 DAT 1684360242</a:History>
 <c:Key.Columns>
-<o:Column Ref="o80"/>
-<o:Column Ref="o79"/>
-<o:Column Ref="o81"/>
 <o:Column Ref="o82"/>
+<o:Column Ref="o81"/>
+<o:Column Ref="o83"/>
+<o:Column Ref="o84"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o86">
+<o:Index Id="o88">
 <a:ObjectID>1D040E50-C392-4A24-8F69-EBE6835C6E26</a:ObjectID>
 <a:Name>RESERVATION_PK</a:Name>
 <a:Code>RESERVATION_PK</a:Code>
@@ -4472,41 +4504,11 @@ DAT 1684360242</a:History>
 <a:Modifier>flori</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o85"/>
+<o:Key Ref="o87"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o87">
-<a:ObjectID>EBE5ED34-1709-4413-9D35-916D00D4DF9B</a:ObjectID>
-<a:CreationDate>1684360242</a:CreationDate>
-<a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
-<a:Modifier>flori</a:Modifier>
-<c:Column>
-<o:Column Ref="o80"/>
-</c:Column>
-</o:IndexColumn>
-<o:IndexColumn Id="o88">
-<a:ObjectID>8A36D0E2-07F6-4494-9DF7-FC48C433085B</a:ObjectID>
-<a:CreationDate>1684360242</a:CreationDate>
-<a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
-<a:Modifier>flori</a:Modifier>
-<c:Column>
-<o:Column Ref="o79"/>
-</c:Column>
-</o:IndexColumn>
 <o:IndexColumn Id="o89">
-<a:ObjectID>79821C2D-88E1-4919-93F8-6AA8FE0201E9</a:ObjectID>
-<a:CreationDate>1684360242</a:CreationDate>
-<a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
-<a:Modifier>flori</a:Modifier>
-<c:Column>
-<o:Column Ref="o81"/>
-</c:Column>
-</o:IndexColumn>
-<o:IndexColumn Id="o90">
-<a:ObjectID>D5A37929-01FC-426E-AE0D-A41E1C730038</a:ObjectID>
+<a:ObjectID>EBE5ED34-1709-4413-9D35-916D00D4DF9B</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
@@ -4515,9 +4517,39 @@ DAT 1684360242</a:History>
 <o:Column Ref="o82"/>
 </c:Column>
 </o:IndexColumn>
+<o:IndexColumn Id="o90">
+<a:ObjectID>8A36D0E2-07F6-4494-9DF7-FC48C433085B</a:ObjectID>
+<a:CreationDate>1684360242</a:CreationDate>
+<a:Creator>flori</a:Creator>
+<a:ModificationDate>1684360242</a:ModificationDate>
+<a:Modifier>flori</a:Modifier>
+<c:Column>
+<o:Column Ref="o81"/>
+</c:Column>
+</o:IndexColumn>
+<o:IndexColumn Id="o91">
+<a:ObjectID>79821C2D-88E1-4919-93F8-6AA8FE0201E9</a:ObjectID>
+<a:CreationDate>1684360242</a:CreationDate>
+<a:Creator>flori</a:Creator>
+<a:ModificationDate>1684360242</a:ModificationDate>
+<a:Modifier>flori</a:Modifier>
+<c:Column>
+<o:Column Ref="o83"/>
+</c:Column>
+</o:IndexColumn>
+<o:IndexColumn Id="o92">
+<a:ObjectID>D5A37929-01FC-426E-AE0D-A41E1C730038</a:ObjectID>
+<a:CreationDate>1684360242</a:CreationDate>
+<a:Creator>flori</a:Creator>
+<a:ModificationDate>1684360242</a:ModificationDate>
+<a:Modifier>flori</a:Modifier>
+<c:Column>
+<o:Column Ref="o84"/>
+</c:Column>
+</o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
-<o:Index Id="o91">
+<o:Index Id="o93">
 <a:ObjectID>BCBE746C-77C6-4B4B-8742-74C100612381</a:ObjectID>
 <a:Name>ASSOCIATION_4_FK</a:Name>
 <a:Code>ASSOCIATION_4_FK</a:Code>
@@ -4529,19 +4561,19 @@ DAT 1684360242</a:History>
 <o:Reference Ref="o19"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o92">
+<o:IndexColumn Id="o94">
 <a:ObjectID>D9869B71-250C-4B77-AEE5-C520181A66E7</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o79"/>
+<o:Column Ref="o81"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
-<o:Index Id="o93">
+<o:Index Id="o95">
 <a:ObjectID>55D9CDB8-9D5C-4762-BA21-B24C6A2E4FB7</a:ObjectID>
 <a:Name>ASSOCIATION_6_FK</a:Name>
 <a:Code>ASSOCIATION_6_FK</a:Code>
@@ -4553,31 +4585,31 @@ DAT 1684360242</a:History>
 <o:Reference Ref="o21"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o94">
+<o:IndexColumn Id="o96">
 <a:ObjectID>89111C99-CB69-430B-92D6-FA49515B0180</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o80"/>
+<o:Column Ref="o82"/>
 </c:Column>
 </o:IndexColumn>
-<o:IndexColumn Id="o95">
+<o:IndexColumn Id="o97">
 <a:ObjectID>E58C56A2-86DB-4E3E-944B-5044C8BE4A14</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Column>
-<o:Column Ref="o81"/>
+<o:Column Ref="o83"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o85"/>
+<o:Key Ref="o87"/>
 </c:PrimaryKey>
 </o:Table>
 </c:Tables>
@@ -4605,7 +4637,7 @@ DAT 1684360242</a:History>
 <o:Key Ref="o30"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o96">
+<o:ReferenceJoin Id="o98">
 <a:ObjectID>B48D2A93-5055-4880-9271-BF288C7AA4F5</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
@@ -4643,7 +4675,7 @@ DAT 1684360242</a:History>
 <o:Key Ref="o35"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o97">
+<o:ReferenceJoin Id="o99">
 <a:ObjectID>AD25BBB9-7514-493D-A87B-BFBE078D671C</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
@@ -4681,7 +4713,7 @@ DAT 1684360242</a:History>
 <o:Key Ref="o49"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o98">
+<o:ReferenceJoin Id="o100">
 <a:ObjectID>E594089C-B5A7-438B-AC79-F23788EDEA88</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
@@ -4691,7 +4723,7 @@ DAT 1684360242</a:History>
 <o:Column Ref="o38"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
@@ -4716,20 +4748,20 @@ DAT 1684360242</a:History>
 <o:Table Ref="o27"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o76"/>
+<o:Key Ref="o78"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o99">
+<o:ReferenceJoin Id="o101">
 <a:ObjectID>681E5687-3A18-419E-9E46-2AD9DB997DDD</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Object1>
-<o:Column Ref="o68"/>
+<o:Column Ref="o70"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o79"/>
+<o:Column Ref="o81"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
@@ -4740,11 +4772,10 @@ DAT 1684360242</a:History>
 <a:Code>Association_6</a:Code>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684360242</a:ModificationDate>
+<a:ModificationDate>1684426699</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <a:History>ORG {23F839A0-6FAA-4A30-8537-8A036184FC25}
-DAT 1684360242
-ATT MAND</a:History>
+DAT 1684360242</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -4755,40 +4786,40 @@ ATT MAND</a:History>
 <o:Table Ref="o27"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o62"/>
+<o:Key Ref="o64"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o100">
+<o:ReferenceJoin Id="o102">
 <a:ObjectID>549E5067-8571-4D6E-B28C-54D1D719D1A8</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Object1>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o80"/>
+<o:Column Ref="o82"/>
 </c:Object2>
 </o:ReferenceJoin>
-<o:ReferenceJoin Id="o101">
+<o:ReferenceJoin Id="o103">
 <a:ObjectID>B9AE6E5A-4C79-4A12-B8D6-16F43F5FE59A</a:ObjectID>
 <a:CreationDate>1684360242</a:CreationDate>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684360242</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <c:Object1>
-<o:Column Ref="o57"/>
+<o:Column Ref="o59"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o81"/>
+<o:Column Ref="o83"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 </c:References>
 <c:DefaultGroups>
-<o:Group Id="o102">
+<o:Group Id="o104">
 <a:ObjectID>89D45CAB-6CAB-49C0-A15C-10BB23FF26DF</a:ObjectID>
 <a:Name>PUBLIC</a:Name>
 <a:Code>PUBLIC</a:Code>
@@ -4799,7 +4830,7 @@ ATT MAND</a:History>
 </o:Group>
 </c:DefaultGroups>
 <c:TargetModels>
-<o:TargetModel Id="o103">
+<o:TargetModel Id="o105">
 <a:ObjectID>EEDB9CEA-42D2-4283-AB00-6E4C7408BC14</a:ObjectID>
 <a:Name>ORACLE Version 11g</a:Name>
 <a:Code>ORA11GR1</a:Code>
@@ -4814,7 +4845,7 @@ ATT MAND</a:History>
 <o:Shortcut Ref="o4"/>
 </c:SessionShortcuts>
 </o:TargetModel>
-<o:TargetModel Id="o104">
+<o:TargetModel Id="o106">
 <a:ObjectID>B77663B4-16B9-4823-A2BF-A7DCEC5EFBD8</a:ObjectID>
 <a:Name>Tourisme62.mcd</a:Name>
 <a:Code>Tourisme62_mcd</a:Code>

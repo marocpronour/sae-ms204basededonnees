@@ -1,6 +1,6 @@
 /*==============================================================*/
 /* Nom de SGBD :  ORACLE Version 11g                            */
-/* Date de création :  17/05/2023 23:56:47                      */
+/* Date de crï¿½ation :  17/05/2023 23:56:47                      */
 /*==============================================================*/
 
 
@@ -26,7 +26,7 @@ create table EVENEMENT
    dateDebEv            DATE                 not null,
    dateFinEv            DATE                 not null,
    nbPlaces             INTEGER              not null
-      constraint CKC_NBPLACES_EVENEMEN check (nbPlaces >= 20 and nbPlaces in (<Val0>)),
+      constraint CKC_NBPLACES_EVENEMEN check (nbPlaces >= 20),
    tarif                NUMBER(10,2)         not null,
    constraint PK_EVENEMENT primary key (cdSite, numEv)
 );
