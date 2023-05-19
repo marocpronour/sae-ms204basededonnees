@@ -30,7 +30,7 @@ create table EVENEMENT
    cdSite               INTEGER              not null,
    numEv                INTEGER              not null,
    dateDebEv            DATE                 not null,
-   dateFinEv            DATE                 not null,
+   dateFinEv            DATE                 null,
    nbPlaces             INTEGER              not null
       constraint CKC_NBPLACES_EVENEMEN check (nbPlaces >= 20),
    tarif                NUMBER(10,2)         not null
@@ -219,6 +219,12 @@ WHERE
     (ts.cdTerr IS NULL OR t.cdTerr IS NOT NULL) AND
     (ts.cdTheme IS NULL OR th.cdTheme IS NOT NULL);
 
+/* Insertion des données de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
+INSERT INTO EVENEMENT (cdSite, numEv, dateDebEv, dateFinEv, nbPlaces, tarif)
+SELECT te.cdSite, te.numEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
+FROM TESTSAELD.EVENEMENT te
+INNER JOIN SITE s ON te.cdSite = s.cdSite
+WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
 
 /* Indexes sur les clés étrangères : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
