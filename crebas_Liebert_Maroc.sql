@@ -81,11 +81,11 @@ create table SITE
    cdTheme              INTEGER,
    nomSite              VARCHAR2(255)        not null,
    tpSite               VARCHAR2(255)        not null,
-   adrSite              VARCHAR2(255)        not null,
-   cpSite               CHAR(5)              not null,
+   adrSite              VARCHAR2(255)        null,
+   cpSite               CHAR(5)              null,
    villeSite            VARCHAR2(255)        not null,
    emailSite            VARCHAR2(255),
-   telSite              CHAR(10)             not null,
+   telSite              CHAR(14)             null,
    siteweb              VARCHAR2(255),
    constraint PK_SITE primary key (cdSite)
 );
@@ -208,6 +208,17 @@ FROM TESTS1.EMPRUNTEUR e;
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, c.nom, c.prnm, c.adr, c.CP, c.localite, NULL, 'P', c.datNs
 FROM TESTS1.CLIENT c;
+
+/* Insertion des données de la table TESTSAELD.SITE dans la table SITE : */
+INSERT INTO SITE
+SELECT ts.cdSite, ts.cdTerr, ts.cdTheme, ts.nomSite, ts.tpSite, ts.adrSite, ts.cpSite, ts.villeSite, ts.emailSite, ts.telSite, ts.siteWeb
+FROM TESTSAELD.SITE ts
+LEFT JOIN TERRITOIRE t ON ts.cdTerr = t.cdTerr
+LEFT JOIN THEME th ON ts.cdTheme = th.cdTheme
+WHERE 
+    (ts.cdTerr IS NULL OR t.cdTerr IS NOT NULL) AND
+    (ts.cdTheme IS NULL OR th.cdTheme IS NOT NULL);
+
 
 /* Indexes sur les clés étrangères : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
