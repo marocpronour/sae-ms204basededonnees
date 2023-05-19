@@ -226,6 +226,14 @@ FROM TESTSAELD.EVENEMENT te
 INNER JOIN SITE s ON te.cdSite = s.cdSite
 WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
 
+/* Insertion des données de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
+INSERT INTO RESERVATION (cdPers, cdSite, numEv, dateResa, nbPIResa, modeReglt)
+SELECT ti.cdPers, ti.cdSite, ti.numEv, ti.dateInscr, ti.nbPlResa, TO_CHAR(ti.modeReglt)
+FROM TESTSAELD.INSCRIPTION ti
+INNER JOIN PARTICIPANT p ON ti.cdPers = p.cdPers
+INNER JOIN EVENEMENT e ON ti.cdSite = e.cdSite AND ti.numEv = e.numEv
+WHERE ti.modeReglt BETWEEN 1 AND 3;
+
 /* Indexes sur les clés étrangères : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
 CREATE INDEX idx_reservation_cdpers ON RESERVATION(cdPers);
