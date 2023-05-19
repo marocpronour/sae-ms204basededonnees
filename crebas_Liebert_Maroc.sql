@@ -189,12 +189,12 @@ INSERT INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques');
 INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions');
 
 /* Insertions de données dans la table TERRITOIRE : */
-SET DEFINE OFF; -- Pour empêcher la deamnde d'entrer une valeur de substitution pour Marais
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées & Marais');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées && Marais');
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale');
 
-/* Insertions de données dans la table PARTICIPANT : */
+/* Insertions de données dans la table PARTICIPANT
+Création d'une séquence : */
 CREATE SEQUENCE seq_participant
  START WITH     1
  INCREMENT BY   1;
