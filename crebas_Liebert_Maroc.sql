@@ -1,6 +1,6 @@
 /*==============================================================*/
 /* Nom de SGBD :  ORACLE Version 11g                            */
-/* Date de cr�ation :  17/05/2023 23:56:47                      */
+/* Date de cr?ation :  17/05/2023 23:56:47                      */
 /*==============================================================*/
 
 
@@ -116,7 +116,7 @@ alter table EVENEMENT
       references SITE (cdSite);
 
 ALTER TABLE EVENEMENT
-  ADD (dureeEv AS (dateFinEv - dateDebEv));  -- Colonne virtuelle dureeEv (donnant la dur�e de l��v�nement en nombre de jours) dans la table EVENEMENT.
+  ADD (dureeEv AS (dateFinEv - dateDebEv));  -- Colonne virtuelle dureeEv (donnant la dure de lvnement en nombre de jours) dans la table EVENEMENT.
 
 
 alter table RESERVATION
@@ -171,46 +171,46 @@ alter table PROGRAMME
       references SITE (cdSite)
       ON DELETE CASCADE;
 
-/* R�cup�ration des donn�es de la table TESTSAELD.ACTIVITE dans la table ACTIVITE : */
+/* Rcupration des donnes de la table TESTSAELD.ACTIVITE dans la table ACTIVITE : */
 INSERT INTO ACTIVITE 
 SELECT CDACT, LIBACT 
 FROM TESTSAELD.ACTIVITE;
 
-/* Insertions de donn�es dans la table THEME : */
+/* Insertions de donnes dans la table THEME : */
 INSERT INTO THEME (cdTheme, libThme) VALUES (1, 'Animaux');
 INSERT INTO THEME (cdTheme, libThme) VALUES (2, 'Sport');
 INSERT INTO THEME (cdTheme, libThme) VALUES (3, 'Bateaux');
-INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme p�dagogique');
+INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pdagogique');
 INSERT INTO THEME (cdTheme, libThme) VALUES (5, 'Parcs et jardins');
 INSERT INTO THEME (cdTheme, libThme) VALUES (6, 'Jeux pour enfants');
 INSERT INTO THEME (cdTheme, libThme) VALUES (7, 'Patrimoine');
 INSERT INTO THEME (cdTheme, libThme) VALUES (8, 'Parcours Sportifs');
 INSERT INTO THEME (cdTheme, libThme) VALUES (9, 'Golf');
 INSERT INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques');
-INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d�attractions');
+INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc dattractions');
 
-/* Insertions de donn�es dans la table TERRITOIRE : */
+/* Insertions de donnes dans la table TERRITOIRE : */
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vall�es && Marais');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'C�te d�opale');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Valles && Marais');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Cte dopale');
 
-/* Insertions de donn�es dans la table PARTICIPANT
-Cr�ation d'une s�quence : */
+/* Insertions de donnes dans la table PARTICIPANT
+Cration d'une squence : */
 CREATE SEQUENCE seq_participant
  START WITH     1
  INCREMENT BY   1;
  
-/*Insertion des donn�es � partir de la table EMPRUNTEUR : */
+/*Insertion des donnes  partir de la table EMPRUNTEUR : */
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, 'P', e.dateNais 
 FROM TESTS1.EMPRUNTEUR e;
 
-/* Insertion des donn�es � partir de la table CLIENT : */
+/* Insertion des donnes  partir de la table CLIENT : */
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, c.nom, c.prnm, c.adr, c.CP, c.localite, NULL, 'P', c.datNs
 FROM TESTS1.CLIENT c;
 
-/* Insertion des donn�es de la table TESTSAELD.SITE dans la table SITE : */
+/* Insertion des donnes de la table TESTSAELD.SITE dans la table SITE : */
 INSERT INTO SITE
 SELECT ts.cdSite, ts.cdTerr, ts.cdTheme, ts.nomSite, ts.tpSite, ts.adrSite, ts.cpSite, ts.villeSite, ts.emailSite, ts.telSite, ts.siteWeb
 FROM TESTSAELD.SITE ts
@@ -220,14 +220,14 @@ WHERE
     (ts.cdTerr IS NULL OR t.cdTerr IS NOT NULL) AND
     (ts.cdTheme IS NULL OR th.cdTheme IS NOT NULL);
 
-/* Insertion des donn�es de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
+/* Insertion des donnes de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
 INSERT INTO EVENEMENT (cdSite, numEv, dateDebEv, dateFinEv, nbPlaces, tarif)
 SELECT te.cdSite, te.numEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
 FROM TESTSAELD.EVENEMENT te
 INNER JOIN SITE s ON te.cdSite = s.cdSite
 WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
 
-/* Insertion des donn�es de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
+/* Insertion des donnes de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
 INSERT INTO RESERVATION (cdPers, cdSite, numEv, dateResa, nbPIResa, modeReglt)
 SELECT ti.cdPers, ti.cdSite, ti.numEv, ti.dateInscr, ti.nbPlResa, TO_CHAR(ti.modeReglt)
 FROM TESTSAELD.INSCRIPTION ti
@@ -235,7 +235,7 @@ INNER JOIN PARTICIPANT p ON ti.cdPers = p.cdPers
 INNER JOIN EVENEMENT e ON ti.cdSite = e.cdSite AND ti.numEv = e.numEv
 WHERE ti.modeReglt BETWEEN 1 AND 3;
 
-/* Indexes sur les cl�s �trang�res : */
+/* Indexes sur les cls trangres : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
 CREATE INDEX idx_reservation_cdpers ON RESERVATION(cdPers);
 CREATE INDEX idx_reservation_cdsite_numEv ON RESERVATION(cdSite, numEv);
@@ -247,9 +247,8 @@ CREATE INDEX idx_programme_cdSite ON PROGRAMME(cdSite);
 /* Index sur le nom des sites : */
 CREATE INDEX idx_site_nomSite ON SITE(nomSite);
 
-/* Index sur les noms-pr�noms des participants : */
+/* Index sur les noms-prnoms des participants : */
 CREATE INDEX idx_participant_nomPers_prenomPers ON PARTICIPANT(nomPers, prenomPers);
 
-/* Index sur les noms des activit�s : */
+/* Index sur les noms des activits : */
 CREATE INDEX idx_activite_nomAct ON ACTIVITE(nomAct);
-
