@@ -29,6 +29,7 @@ create table EVENEMENT
 (
    cdSite               INTEGER              not null,
    numEv                INTEGER              not null,
+   nomEv                VARCHAR2(255)        not null,
    dateDebEv            DATE                 not null,
    dateFinEv            DATE                 null,
    nbPlaces             INTEGER              not null
