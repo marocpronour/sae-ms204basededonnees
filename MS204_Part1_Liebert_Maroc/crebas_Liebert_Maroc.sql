@@ -191,7 +191,7 @@ INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions');
 
 /* Insertions de données dans la table TERRITOIRE : */
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées && Marais');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées et Marais');
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale');
 
 /* Insertions de données dans la table PARTICIPANT
@@ -221,8 +221,8 @@ WHERE
     (ts.cdTheme IS NULL OR th.cdTheme IS NOT NULL);
 
 /* Insertion des données de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
-INSERT INTO EVENEMENT (cdSite, numEv, dateDebEv, dateFinEv, nbPlaces, tarif)
-SELECT te.cdSite, te.numEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
+INSERT INTO EVENEMENT (cdSite, numEv, nomEv, dateDebEv, dateFinEv, nbPlaces, tarif)
+SELECT te.cdSite, te.numEv, te.nomEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
 FROM TESTSAELD.EVENEMENT te
 INNER JOIN SITE s ON te.cdSite = s.cdSite
 WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
