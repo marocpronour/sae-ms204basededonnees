@@ -116,7 +116,7 @@ alter table EVENEMENT
       references SITE (cdSite);
 
 ALTER TABLE EVENEMENT
-  ADD (dureeEv AS (dateFinEv - dateDebEv));  -- Colonne virtuelle dureeEv (donnant la durée de l’événement en nombre de jours) dans la table EVENEMENT.
+  ADD (dureeEv AS (dateFinEv - dateDebEv));  -- Colonne virtuelle dureeEv (donnant la durï¿½e de lï¿½ï¿½vï¿½nement en nombre de jours) dans la table EVENEMENT.
 
 
 alter table RESERVATION
@@ -171,46 +171,46 @@ alter table PROGRAMME
       references SITE (cdSite)
       ON DELETE CASCADE;
 
-/* Récupération des données de la table TESTSAELD.ACTIVITE dans la table ACTIVITE : */
+/* Rï¿½cupï¿½ration des donnï¿½es de la table TESTSAELD.ACTIVITE dans la table ACTIVITE : */
 INSERT INTO ACTIVITE 
 SELECT CDACT, LIBACT 
 FROM TESTSAELD.ACTIVITE;
 
-/* Insertions de données dans la table THEME : */
+/* Insertions de donnï¿½es dans la table THEME : */
 INSERT INTO THEME (cdTheme, libThme) VALUES (1, 'Animaux');
 INSERT INTO THEME (cdTheme, libThme) VALUES (2, 'Sport');
 INSERT INTO THEME (cdTheme, libThme) VALUES (3, 'Bateaux');
-INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pédagogique');
+INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pï¿½dagogique');
 INSERT INTO THEME (cdTheme, libThme) VALUES (5, 'Parcs et jardins');
 INSERT INTO THEME (cdTheme, libThme) VALUES (6, 'Jeux pour enfants');
 INSERT INTO THEME (cdTheme, libThme) VALUES (7, 'Patrimoine');
 INSERT INTO THEME (cdTheme, libThme) VALUES (8, 'Parcours Sportifs');
 INSERT INTO THEME (cdTheme, libThme) VALUES (9, 'Golf');
 INSERT INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques');
-INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions');
+INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc dï¿½attractions');
 
-/* Insertions de données dans la table TERRITOIRE : */
+/* Insertions de donnï¿½es dans la table TERRITOIRE : */
 INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées && Marais');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallï¿½es && Marais');
+INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Cï¿½te dï¿½opale');
 
-/* Insertions de données dans la table PARTICIPANT
-Création d'une séquence : */
+/* Insertions de donnï¿½es dans la table PARTICIPANT
+Crï¿½ation d'une sï¿½quence : */
 CREATE SEQUENCE seq_participant
  START WITH     1
  INCREMENT BY   1;
  
-/*Insertion des données à partir de la table EMPRUNTEUR : */
+/*Insertion des donnï¿½es ï¿½ partir de la table EMPRUNTEUR : */
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, 'P', e.dateNais 
 FROM TESTS1.EMPRUNTEUR e;
 
-/* Insertion des données à partir de la table CLIENT : */
+/* Insertion des donnï¿½es ï¿½ partir de la table CLIENT : */
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, c.nom, c.prnm, c.adr, c.CP, c.localite, NULL, 'P', c.datNs
 FROM TESTS1.CLIENT c;
 
-/* Insertion des données de la table TESTSAELD.SITE dans la table SITE : */
+/* Insertion des donnï¿½es de la table TESTSAELD.SITE dans la table SITE : */
 INSERT INTO SITE
 SELECT ts.cdSite, ts.cdTerr, ts.cdTheme, ts.nomSite, ts.tpSite, ts.adrSite, ts.cpSite, ts.villeSite, ts.emailSite, ts.telSite, ts.siteWeb
 FROM TESTSAELD.SITE ts
@@ -220,14 +220,14 @@ WHERE
     (ts.cdTerr IS NULL OR t.cdTerr IS NOT NULL) AND
     (ts.cdTheme IS NULL OR th.cdTheme IS NOT NULL);
 
-/* Insertion des données de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
+/* Insertion des donnï¿½es de la table TESTSAELD.EVENEMENT dans la table EVENEMENT : */
 INSERT INTO EVENEMENT (cdSite, numEv, dateDebEv, dateFinEv, nbPlaces, tarif)
 SELECT te.cdSite, te.numEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
 FROM TESTSAELD.EVENEMENT te
 INNER JOIN SITE s ON te.cdSite = s.cdSite
 WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
 
-/* Insertion des données de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
+/* Insertion des donnï¿½es de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
 INSERT INTO RESERVATION (cdPers, cdSite, numEv, dateResa, nbPIResa, modeReglt)
 SELECT ti.cdPers, ti.cdSite, ti.numEv, ti.dateInscr, ti.nbPlResa, TO_CHAR(ti.modeReglt)
 FROM TESTSAELD.INSCRIPTION ti
@@ -235,7 +235,7 @@ INNER JOIN PARTICIPANT p ON ti.cdPers = p.cdPers
 INNER JOIN EVENEMENT e ON ti.cdSite = e.cdSite AND ti.numEv = e.numEv
 WHERE ti.modeReglt BETWEEN 1 AND 3;
 
-/* Indexes sur les clés étrangères : */
+/* Indexes sur les clï¿½s ï¿½trangï¿½res : */
 CREATE INDEX idx_evenement_cdsite ON EVENEMENT(cdSite);
 CREATE INDEX idx_reservation_cdpers ON RESERVATION(cdPers);
 CREATE INDEX idx_reservation_cdsite_numEv ON RESERVATION(cdSite, numEv);
@@ -247,9 +247,9 @@ CREATE INDEX idx_programme_cdSite ON PROGRAMME(cdSite);
 /* Index sur le nom des sites : */
 CREATE INDEX idx_site_nomSite ON SITE(nomSite);
 
-/* Index sur les noms-prénoms des participants : */
+/* Index sur les noms-prï¿½noms des participants : */
 CREATE INDEX idx_participant_nomPers_prenomPers ON PARTICIPANT(nomPers, prenomPers);
 
-/* Index sur les noms des activités : */
+/* Index sur les noms des activitï¿½s : */
 CREATE INDEX idx_activite_nomAct ON ACTIVITE(nomAct);
 
