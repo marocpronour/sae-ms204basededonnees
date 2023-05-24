@@ -202,7 +202,7 @@ CREATE SEQUENCE seq_participant
  
 /*Insertion des données à partir de la table EMPRUNTEUR : */
 INSERT INTO PARTICIPANT
-SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, 'P', e.dateNais 
+SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, e.telPers, e.dateNais 
 FROM TESTS1.EMPRUNTEUR e;
 
 /* Insertion des données à partir de la table CLIENT : */
