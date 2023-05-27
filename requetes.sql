@@ -226,7 +226,21 @@ AND p.adrPers IS NULL;
 
 
 -- b14
+-- Affiche les participants qui ont assisté à tous les événements du site "Ferme des aigrettes".
+-- 49 lignes.
 
+SELECT p.nomPers, p.prenomPers
+FROM PARTICIPANT p
+WHERE NOT EXISTS (
+    SELECT e.numEv
+    FROM EVENEMENT e
+    WHERE e.cdSite = '1' 
+    AND NOT EXISTS (
+        SELECT r.numEv
+        FROM RESERVATION r
+        WHERE r.cdPers = p.cdPers AND r.numEv = e.numEv AND r.cdSite = e.cdSite
+    )
+);
 
 
 
@@ -234,4 +248,20 @@ AND p.adrPers IS NULL;
 
    Partie C
 
+c) Droits et privilèges
+Mise en place des autorisations suivantes pour le compte ORACLE du second membre du binôme non encore utilisé :
+• L’accès en écriture, modification et suppression de la table SITE
 */
+
+GRANT INSERT, UPDATE, DELETE ON MARO0040.SITE TO LIEB0012;
+
+-- L’accès suppression et en modification (uniquement pour les colonnes nbPlResa, dateResa et modeReglt) de la table RESERVATION.
+
+GRANT UPDATE (nbPiResa, dateResa, modeReglt), DELETE ON RESERVATION TO LIEB0012;
+
+-- L’accès en insertion et modification de la table EVENEMENT mais uniquement pour
+-- le cdSite, le NumEv, le nomEv et la dateDebEv des événements ayant lieu en
+-- JUILLET sur le territoire de la « côte d’Opale »
+
+
+
