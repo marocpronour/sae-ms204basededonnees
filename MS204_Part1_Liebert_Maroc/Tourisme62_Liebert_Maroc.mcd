@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{AFF32899-AB52-4959-A8E2-FFCB162591A1}" Label="" LastModificationDate="1685022709" Name="Tourisme62.mcd" Objects="141" Symbols="21" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.3.0.3445"?>
+<?PowerDesigner AppLocale="UTF16" ID="{AFF32899-AB52-4959-A8E2-FFCB162591A1}" Label="" LastModificationDate="1685200465" Name="Tourisme62.mcd" Objects="141" Symbols="21" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.3.0.3445"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -2467,11 +2467,11 @@ E	Etudiant</a:ListOfValues>
 </o:DataItem>
 <o:DataItem Id="o111">
 <a:ObjectID>BCA64430-33ED-4D4D-AE86-25E0786FB908</a:ObjectID>
-<a:Name>nbPIResa</a:Name>
-<a:Code>nbPIResa</a:Code>
+<a:Name>nbPlResa</a:Name>
+<a:Code>nbPlResa</a:Code>
 <a:CreationDate>1684247093</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684247191</a:ModificationDate>
+<a:ModificationDate>1685200465</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
 <a:DataType>I</a:DataType>
 </o:DataItem>
@@ -2716,7 +2716,7 @@ E	Etudiant</a:ListOfValues>
 <a:Creator>flori</a:Creator>
 <a:ModificationDate>1684449880</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
-<a:TargetModelURL>file:///C|/Users/flori/Documents/Cours/SAE/S2/sae-ms204/Tourisme62.mpd</a:TargetModelURL>
+<a:TargetModelURL>file:///c|/users/flori/documents/cours/sae/s2/sae-ms204/tourisme62.mpd</a:TargetModelURL>
 <a:TargetModelID>953EBF6C-1619-42A2-A177-097B4C7E5983</a:TargetModelID>
 <a:TargetModelClassID>CDE44E21-9669-11D1-9914-006097355D9B</a:TargetModelClassID>
 <c:SessionShortcuts>
