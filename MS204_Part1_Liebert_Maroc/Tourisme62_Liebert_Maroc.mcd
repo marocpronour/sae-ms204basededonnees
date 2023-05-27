@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{AFF32899-AB52-4959-A8E2-FFCB162591A1}" Label="" LastModificationDate="1684582928" Name="Tourisme62.mcd" Objects="141" Symbols="21" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.3.0.3445"?>
+<?PowerDesigner AppLocale="UTF16" ID="{AFF32899-AB52-4959-A8E2-FFCB162591A1}" Label="" LastModificationDate="1685022709" Name="Tourisme62.mcd" Objects="141" Symbols="21" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.3.0.3445"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -1978,9 +1978,8 @@ EntityPrimaryAttribute 0 Arial,8,U</a:FontList>
 <a:ObjectID>D74E963D-8906-4319-98D6-F20E9D1B1EE2</a:ObjectID>
 <a:CreationDate>1684246653</a:CreationDate>
 <a:Creator>flori</a:Creator>
-<a:ModificationDate>1684246897</a:ModificationDate>
+<a:ModificationDate>1685022709</a:ModificationDate>
 <a:Modifier>flori</a:Modifier>
-<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
 <c:DataItem>
 <o:DataItem Ref="o87"/>
 </c:DataItem>

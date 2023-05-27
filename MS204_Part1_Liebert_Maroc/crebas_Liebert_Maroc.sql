@@ -32,9 +32,9 @@ create table EVENEMENT
    nomEv                VARCHAR2(255)        not null,
    dateDebEv            DATE                 not null,
    dateFinEv            DATE                 null,
-   nbPlaces             INTEGER              not null
+   nbPlaces             INTEGER              null
       constraint CKC_NBPLACES_EVENEMEN check (nbPlaces >= 20),
-   tarif                NUMBER(10,2)         not null
+   tarif                NUMBER(10,2)         null
       constraint CKC_TARIF_EVENEMENT check (tarif >= 0),
    constraint PK_EVENEMENT primary key (cdSite, numEv)
 );
@@ -177,38 +177,45 @@ SELECT CDACT, LIBACT
 FROM TESTSAELD.ACTIVITE;
 
 /* Insertions de données dans la table THEME : */
-INSERT INTO THEME (cdTheme, libThme) VALUES (1, 'Animaux');
-INSERT INTO THEME (cdTheme, libThme) VALUES (2, 'Sport');
-INSERT INTO THEME (cdTheme, libThme) VALUES (3, 'Bateaux');
-INSERT INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pédagogique');
-INSERT INTO THEME (cdTheme, libThme) VALUES (5, 'Parcs et jardins');
-INSERT INTO THEME (cdTheme, libThme) VALUES (6, 'Jeux pour enfants');
-INSERT INTO THEME (cdTheme, libThme) VALUES (7, 'Patrimoine');
-INSERT INTO THEME (cdTheme, libThme) VALUES (8, 'Parcours Sportifs');
-INSERT INTO THEME (cdTheme, libThme) VALUES (9, 'Golf');
-INSERT INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques');
-INSERT INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions');
+INSERT ALL
+   INTO THEME (cdTheme, libThme) VALUES (1, 'Animaux')
+   INTO THEME (cdTheme, libThme) VALUES (2, 'Sport')
+   INTO THEME (cdTheme, libThme) VALUES (3, 'Bateaux')
+   INTO THEME (cdTheme, libThme) VALUES (4, 'Ferme pédagogique')
+   INTO THEME (cdTheme, libThme) VALUES (5, 'Parcs et jardins')
+   INTO THEME (cdTheme, libThme) VALUES (6, 'Jeux pour enfants')
+   INTO THEME (cdTheme, libThme) VALUES (7, 'Patrimoine')
+   INTO THEME (cdTheme, libThme) VALUES (8, 'Parcours Sportifs')
+   INTO THEME (cdTheme, libThme) VALUES (9, 'Golf')
+   INTO THEME (cdTheme, libThme) VALUES (10, 'Sports nautiques')
+   INTO THEME (cdTheme, libThme) VALUES (11, 'Parc d’attractions')
+SELECT * FROM dual;
 
 /* Insertions de données dans la table TERRITOIRE : */
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées et Marais');
-INSERT INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale');
+INSERT ALL
+   INTO TERRITOIRE (cdTerr, nomTerr) VALUES (1, 'Autour du Louvres - Lens')
+   INTO TERRITOIRE (cdTerr, nomTerr) VALUES (2, 'Vallées et Marais')
+   INTO TERRITOIRE (cdTerr, nomTerr) VALUES (3, 'Côte d’opale')
+SELECT * FROM dual;
+
 
 /* Insertions de données dans la table PARTICIPANT
 Création d'une séquence : */
 CREATE SEQUENCE seq_participant
  START WITH     1
  INCREMENT BY   1;
- 
+
+
 /*Insertion des données à partir de la table EMPRUNTEUR : */
 INSERT INTO PARTICIPANT
-SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, e.telPers, e.dateNais 
+SELECT seq_participant.NEXTVAL, e.nomPers, e.prenomPers, e.adrPers, e.cpPers, e.villePers, e.telPers, e.tpPers, e.dateNais 
 FROM TESTS1.EMPRUNTEUR e;
 
 /* Insertion des données à partir de la table CLIENT : */
 INSERT INTO PARTICIPANT
 SELECT seq_participant.NEXTVAL, c.nom, c.prnm, c.adr, c.CP, c.localite, NULL, 'P', c.datNs
 FROM TESTS1.CLIENT c;
+
 
 /* Insertion des données de la table TESTSAELD.SITE dans la table SITE : */
 INSERT INTO SITE
@@ -225,7 +232,7 @@ INSERT INTO EVENEMENT (cdSite, numEv, nomEv, dateDebEv, dateFinEv, nbPlaces, tar
 SELECT te.cdSite, te.numEv, te.nomEv, te.dateDebEv, te.dateFinEv, te.nbPlaces, te.tarif
 FROM TESTSAELD.EVENEMENT te
 INNER JOIN SITE s ON te.cdSite = s.cdSite
-WHERE te.nbPlaces >= 20 AND te.tarif >= 0;
+WHERE (te.nbPlaces >= 20 OR te.nbPlaces IS NULL) AND (te.tarif >= 0 OR te.tarif IS NULL);
 
 /* Insertion des données de la table TESTSAELD.INSCRIPTION dans la table RESERVATION : */
 INSERT INTO RESERVATION (cdPers, cdSite, numEv, dateResa, nbPIResa, modeReglt)
